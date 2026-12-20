@@ -11,7 +11,6 @@ object Dependencies:
     val slf4j           = "2.0.20"
     val logback         = "1.6.7"
     val fs2             = "3.14.0"
-    val assetLoader     = "0.2.7"
     val scalajs         = "2.8.1"
     val laminar         = "17.0.0"
     val laminext        = "0.17.0"
@@ -44,9 +43,19 @@ object Dependencies:
     "com.softwaremill.sttp.tapir" %% "tapir-sttp-stub-server"   % V.tapir % Test,
   )
 
-  lazy val assetLoader = libraryDependencies ++= Seq(
-    "com.alecdorrington" %% "asset-loader"       % V.assetLoader,
-    "com.alecdorrington" %% "asset-loader-tapir" % V.assetLoader,
+  /**
+    * Asset Loader, for serving static assets. It is my own library, so it is
+    * built from source, at the commit which `project/sources.properties` pins.
+    */
+  lazy val assetLoader: ProjectRef = Sources.project(
+    "SgtSwagrid/asset-loader",
+    "asset-loader",
+  )
+
+  /** Asset Loader's endpoints for Tapir. */
+  lazy val assetLoaderTapir: ProjectRef = Sources.project(
+    "SgtSwagrid/asset-loader",
+    "asset-loader-tapir",
   )
 
   /** Library dependencies for logging. */
