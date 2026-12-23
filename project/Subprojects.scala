@@ -18,7 +18,12 @@ object Subprojects:
   /** The server subproject, responsible for persistence and HTTP requests. */
   lazy val server: Project = project
     .in(file("server"))
-    .dependsOn(client, commonJvm)
+    .dependsOn(
+      client,
+      commonJvm,
+      Dependencies.assetLoader,
+      Dependencies.assetLoaderTapir,
+    )
     .settings(
       name                 := s"${ (ThisBuild / name).value }-server",
       packagePrefix        := s"$projectRoot.server",
@@ -28,7 +33,6 @@ object Subprojects:
       // Server dependencies:
       Dependencies.tapirCommon,
       Dependencies.tapirServer,
-      Dependencies.assetLoader,
       Dependencies.logging,
       Dependencies.fs2,
       Dependencies.circe,

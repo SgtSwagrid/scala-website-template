@@ -13,6 +13,17 @@ Keep it concise and actionable.
 
 This is a Scala website that provides ...
 
+### Dependencies built from source
+
+Asset Loader, my own library, is not taken from Maven Central but built from source, by reference
+(`Dependencies.assetLoader` and `assetLoaderTapir`, each a `ProjectRef` the server `dependsOn`), at
+the commit `Dependencies.V.assetLoader` gives: sbt clones it at that commit and builds it with this
+build (`project/Sources.scala`, synced from Scala Config). `sbt
+-Dsources.SgtSwagrid/asset-loader=../asset-loader` builds a checkout instead. Another library of
+mine is added the same way, its commit beside the versions in `V`; where two builds loaded together
+depend on one repository, both must name the same commit of it, or sbt refuses to load them
+(`Overlapping output directories`). Third-party dependencies stay on Maven Central.
+
 ### Deployment
 
 See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). After CI passes on `main`, `.github/workflows/deploy.yml`
