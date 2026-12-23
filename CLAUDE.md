@@ -17,12 +17,12 @@ This is a Scala website that provides ...
 
 Asset Loader, my own library, is not taken from Maven Central but built from source, by reference
 (`Dependencies.assetLoader` and `assetLoaderTapir`, each a `ProjectRef` the server `dependsOn`), at
-the commit `project/sources.properties` pins its repository to: sbt clones it at that commit and
-builds it with this build. That file pins every repository of mine built from source, those that
-the libraries use in turn included, each at one commit (`project/Sources.scala`, synced from Scala
-Config). `sbt bumpSources` moves every pin to its repository's newest commit, and
-`SgtSwagrid/asset-loader = file:../asset-loader` builds a checkout instead. Another library of mine
-is added the same way; third-party dependencies stay on Maven Central.
+the commit `Dependencies.V.assetLoader` gives: sbt clones it at that commit and builds it with this
+build (`project/Sources.scala`, synced from Scala Config). `sbt
+-Dsources.SgtSwagrid/asset-loader=../asset-loader` builds a checkout instead. Another library of
+mine is added the same way, its commit beside the versions in `V`; where two builds loaded together
+depend on one repository, both must name the same commit of it, or sbt refuses to load them
+(`Overlapping output directories`). Third-party dependencies stay on Maven Central.
 
 ### Deployment
 

@@ -22,6 +22,10 @@ object Dependencies:
     val munit           = "1.0.3"
     val munitCatsEffect = "2.2.1"
 
+    // My own libraries, each built from source at this commit of its repository
+    // (see `Sources`).
+    val assetLoader = "738259ebd64386452f4c6efcf041aa36ddbcd243"
+
   /**
     * Core Tapir dependencies for defining API endpoints. Cross-compiled for
     * both JVM and Scala.js; safe to use in the common cross-project.
@@ -45,16 +49,18 @@ object Dependencies:
 
   /**
     * Asset Loader, for serving static assets. It is my own library, so it is
-    * built from source, at the commit which `project/sources.properties` pins.
+    * built from source, at the commit given in `V`.
     */
   lazy val assetLoader: ProjectRef = Sources.project(
     "SgtSwagrid/asset-loader",
+    V.assetLoader,
     "asset-loader",
   )
 
   /** Asset Loader's endpoints for Tapir. */
   lazy val assetLoaderTapir: ProjectRef = Sources.project(
     "SgtSwagrid/asset-loader",
+    V.assetLoader,
     "asset-loader-tapir",
   )
 
