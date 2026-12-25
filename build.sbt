@@ -22,6 +22,10 @@ lazy val `scala-website-template`: Project = project
   .settings(
     Compile / run / skip := true,
     run                  := (server / Compile / run).evaluated,
-    ScalaUnidoc / unidoc / scalacOptions ++=
-      Seq("-project", "Scala Website Template"),
+    // sbt already names the project to Scaladoc, after its artifact, so that
+    // name is replaced: an option given twice is warned of.
+    ScalaUnidoc / unidoc / scalacOptions ~= { options =>
+      val (before, after) = options.span(_ != "-project")
+      before ++ Seq("-project", "Scala Website Template") ++ after.drop(2)
+    },
   )
