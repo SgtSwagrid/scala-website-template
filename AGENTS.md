@@ -47,8 +47,6 @@ secret, never baked into the image.
 
 - When the user asks for help with a compilation or type error, start by running `sbt compile` to see the error for yourself.
   If there are many errors, making it unclear which one the user is referring to, ask them to clarify, and then focus only on that issue.
-- IntelliJ MCP integration is active. When a request seems to implicitly refer to something the user is looking at, always check
-  `mcp__ide__getDiagnostics` first to see which file(s) are open and get associated diagnostics (errors, warnings, and info hints with line numbers).
 
 #### Testing
 

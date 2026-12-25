@@ -19,7 +19,6 @@ object Subprojects:
   lazy val server: Project = project
     .in(file("server"))
     .dependsOn(
-      client,
       commonJvm,
       Dependencies.assetLoader,
       Dependencies.assetLoaderTapir,
