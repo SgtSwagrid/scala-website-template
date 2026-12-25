@@ -60,7 +60,7 @@ or else the CI pipeline won't allow it to be merged.
 
 - Be as concise as possible, avoiding repetition and unnecessary words, while still writing full sentences with clear meaning.
 - Add [Scaladoc](https://docs.scala-lang.org/style/scaladoc.html) comments to all public members that are not self-explanatory.
-- Prefer writing refences to types and functions with `[[MyType]]` rather than \``MyType`\`, so as to establish a navigable link.
+- Prefer writing references to types and functions with `[[MyType]]` rather than \``MyType`\`, so as to establish a navigable link.
 - All literals in comments should be wrapped in backticks, e.g. \``true`\`, \``0`\`, etc.
 - All sentences should start with a capital letter and end with a period (`.`).
   This includes after tags such as `@param` and `@return`.
