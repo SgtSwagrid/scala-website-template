@@ -1,6 +1,0 @@
-#if ((${PACKAGE_NAME} && ${PACKAGE_NAME} != ""))package ${PACKAGE_NAME}
-#end
-import utest._
-#parse("File Header.java")
-class ${NAME} extends TestSuite:
-  ???
