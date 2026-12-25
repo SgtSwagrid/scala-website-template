@@ -66,10 +66,6 @@ object Subprojects:
           "app.version",
           (ThisBuild / version).value,
         ),
-        setProperty(
-          "assets.dir",
-          (Compile / resourceManaged).value / "assets",
-        ),
       ),
 
       // Enable hot reload:
