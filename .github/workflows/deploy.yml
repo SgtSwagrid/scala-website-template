@@ -13,8 +13,6 @@ on:
   pull_request:
     branches: [ main ]
     paths:
-      - Dockerfile
-      - .dockerignore
       - deploy/**
       - .github/workflows/deploy.yml
       - project/**
@@ -108,6 +106,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
+          file: deploy/Dockerfile
           load: true
           # Links the package to this repository, whose workflows may then pull it.
           labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}

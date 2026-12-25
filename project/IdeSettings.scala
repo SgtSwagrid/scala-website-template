@@ -45,7 +45,6 @@ object IdeSettings extends AutoPlugin:
         file("AGENTS.md"),
         file(".claude"),
         file(".playwright-mcp"),
-        file(".scala-steward.conf"),
       )
 
       recursive ++ rootOnly
