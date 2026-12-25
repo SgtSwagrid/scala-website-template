@@ -83,13 +83,16 @@ object Subprojects:
           .evaluated,
       reStart / javaOptions ++= Seq(setProperty("dev.mode", true)),
 
-      // Watch for source changes in all subprojects:
-      Compile / watchSources ++=
-        Def.uncached((client / Compile / sources).value),
-      Compile / watchSources ++=
-        Def.uncached((commonJvm / Compile / sources).value),
-      Compile / watchSources ++=
-        Def.uncached((commonJs / Compile / sources).value),
+      // Watch for source changes in the common subproject too: `~` watches the
+      // sources read by the tasks `reStart` depends on, but does not follow its
+      // classpath to another subproject's:
+      reStart :=
+        reStart
+          .dependsOn(
+            commonJvm / Compile / compile,
+            commonJs / Compile / compile,
+          )
+          .evaluated,
     )
 
   /** The client subproject, responsible for rendering and user input. */
