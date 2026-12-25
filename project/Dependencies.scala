@@ -1,7 +1,10 @@
 import sbt.*
 import sbt.Keys.*
 
-/** External library dependencies. */
+/**
+  * External library dependencies. Some are used by none of the code here: they
+  * are what a site started from this template is expected to want.
+  */
 object Dependencies:
 
   /** The version to use for each dependency. */
@@ -39,6 +42,8 @@ object Dependencies:
     "com.softwaremill.sttp.tapir" %% "tapir-netty-server-cats"  % V.tapir,
     "com.softwaremill.sttp.tapir" %% "tapir-prometheus-metrics" % V.tapir,
     "com.softwaremill.sttp.tapir" %% "tapir-swagger-ui-bundle"  % V.tapir,
+    // For testing endpoints without starting a server:
+    "com.softwaremill.sttp.tapir" %% "tapir-sttp-stub-server" % V.tapir % Test,
   )
 
   /**
