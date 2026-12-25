@@ -22,7 +22,7 @@ The reference point for decisions made herein are my own projects and preference
 
 ### Platform support
 
-Furthermore, this template has only been tested on Windows 11.
+Furthermore, this template was originally tested on Windows 11, and CI builds and tests it on Ubuntu for every pull request and every push to `main`.
 Other operating systems will likely work, but don't be surprised if platform-specific adjustments are necessary.
 In case you find yourself having to make adjustments, please consider contributing those adjustments back to the template.
 
@@ -53,7 +53,7 @@ The workflows read these secrets, which can be added from the GitHub web interfa
 
 > **Settings → Secrets and variables → Actions**
 
-- `GH_TOKEN` - a [personal access token](https://github.com/settings/personal-access-tokens) with read and write access to Contents, Pull requests, Administration, and Workflows in this repository. The Import Rulesets workflow uses it to apply [.github/rulesets](./.github/rulesets) and [.github/settings.json](./.github/settings.json) (its first run, before the secret exists, fails, so run it once from the **Actions** tab after adding it), and CI uses it so that a commit fixing the formatting starts CI again. Set it as a local environment variable too (see Environment variables, below).
+- `GH_TOKEN` - a [personal access token](https://github.com/settings/personal-access-tokens) with read and write access to Contents, Pull requests, Administration, and Workflows in this repository. The Import Rulesets workflow uses it to apply [.github/rulesets](./.github/rulesets) and [.github/settings.json](./.github/settings.json) (its first run, before the secret exists, fails, so run it once from the **Actions** tab after adding it), and CI uses it so that a commit fixing the formatting starts CI again.
 - `CLAUDE_CODE_OAUTH_TOKEN` (optional) - the output of `claude setup-token`, so that mentioning `@claude` in an issue or pull request starts [Claude Code](https://code.claude.com/docs/en/overview).
 - The variables and secrets for automatic deployment (optional) are listed in [DEPLOYMENT.md](./docs/DEPLOYMENT.md).
 
@@ -99,8 +99,8 @@ The most important thing to know is that many of the configuration files are aut
 In order to locally run or work on this project, you'll need to have the following installed:
 
 - **[Scala 3](https://www.scala-lang.org/)*** - a [functional](https://en.wikipedia.org/wiki/Functional_programming) programming language on the [JVM](https://en.wikipedia.org/wiki/Java_virtual_machine).
-- **[sbt 2.0.11](https://www.scala-sbt.org/) or newer** - the preeminent build tool of the Scala ecosystem (configured in [build.sbt](./build.sbt)).
-- **[JDK 21](https://www.oracle.com/java/technologies/downloads/)** - a runtime environment for the JVM (compatibility of JDK 25 is uncertain).
+- **[sbt](https://www.scala-sbt.org/)** - the preeminent build tool of the Scala ecosystem (configured in [build.sbt](./build.sbt)). Any recent installation will do, as it fetches the version that [build.properties](./project/build.properties) names.
+- **[JDK 21](https://www.oracle.com/java/technologies/downloads/)** - a runtime environment for the JVM. This is the version CI builds and tests with, and so the one recommended.
 - **[Git](https://git-scm.com/)** - for version control.
 - **[Node.js](https://nodejs.org/)** - runs the tests of the *client*, which are compiled to JavaScript (only needed for `sbt test`).
 
@@ -137,7 +137,7 @@ sbt build
 sbt lint
 ```
 - If using IntelliJ, it is advised to instead enable [reformat-on-save](https://www.jetbrains.com/help/idea/reformat-and-rearrange-code.html#reformat-on-save).
-- Linting is also automatically applied when submitting a PR.
+- CI checks the formatting of every pull request too, and where it is off, commits a fix to the pull request's branch, which is then built in place of the unformatted code.
 - Alternatively use `sbt lint-check` to check for violations _without_ automatically fixing them.
 
 ## 🚀 Deployment
@@ -149,7 +149,6 @@ See [DEPLOYMENT.md](./docs/DEPLOYMENT.md) to set one up. Until then, the workflo
 
 The following environment variables can be set to configure your local instance:
 
-- `GH_TOKEN` - your [personal access token (PAT)](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) from GitHub, which CI and the Import Rulesets and Export Rulesets workflows use. Click [here](https://github.com/settings/personal-access-tokens) to create a new PAT (only allow access to this repository, with read and write access to Contents, Pull requests, Administration, and Workflows). Also add this as a GitHub [repository secret](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets) named `GH_TOKEN`.
 - `HOST` - the [address](https://en.wikipedia.org/wiki/Hostname) on which the development server listens for requests (default: `localhost`).
 - `PORT` - the [port](https://en.wikipedia.org/wiki/Port_(computer_networking)) on which the development server listens for requests (default: `8080`).
 
