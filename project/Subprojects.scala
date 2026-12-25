@@ -70,6 +70,16 @@ object Subprojects:
         ),
       ),
 
+      // Libraries built with earlier versions of Scala reach `sun.misc.Unsafe`
+      // for their lazy values, which Java 24 and later warn of. The option
+      // allowing it is only known from Java 23 on, and an earlier Java would
+      // refuse to start with it. The server is forked on the Java running sbt:
+      Compile / run / javaOptions ++= {
+        if java.lang.Runtime.version.feature >= 23 then
+          Seq("--sun-misc-unsafe-memory-access=allow")
+        else Seq.empty
+      },
+
       // Enable hot reload. `~` watches the sources read by the tasks `reStart`
       // depends on, but does not follow its classpath to another subproject's,
       // so the common subproject's compilation is named too:
