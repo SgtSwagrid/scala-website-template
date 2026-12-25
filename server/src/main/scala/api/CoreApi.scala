@@ -15,8 +15,8 @@ object CoreApi:
 
   private val assetService = new AssetService[IO](
     "assets",
-    Env.ASSETS_DIR,
-    if Env.DEV_MODE then 0 else 3600,
+    Env.assetsDir,
+    if Env.devMode then 0 else 3600,
   )
 
   /** An endpoint that serves static files from the client's resources. */

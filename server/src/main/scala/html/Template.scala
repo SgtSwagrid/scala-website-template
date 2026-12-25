@@ -31,7 +31,7 @@ object Template:
     (
       viewName: String,
       pageTitle: String = "",
-      hotReload: Boolean = Env.DEV_MODE,
+      hotReload: Boolean = Env.devMode,
     )
     : String = s"""
     <!DOCTYPE HTML>

@@ -12,29 +12,29 @@ import java.util.Map as JavaMap
 object Env:
 
   /** The name of the application. */
-  val NAME: String = jvm("app.name").getOrElse("app")
+  val name: String = jvm("app.name").getOrElse("app")
 
   /** The version of the application. */
-  val VERSION: String = jvm("app.version").getOrElse("unknown")
+  val version: String = jvm("app.version").getOrElse("unknown")
 
   /**
     * The root directory from which static assets are served, found on the
     * classpath, so that a packaged JAR needs nothing beside it.
     */
-  val ASSETS_DIR: Path = Option(getClass.getResource("/assets"))
+  val assetsDir: Path = Option(getClass.getResource("/assets"))
     .map(assets => located(assets.toURI))
     .getOrElse(sys.error("No `/assets` directory on the classpath."))
 
   /** Whether the server is running in development mode. */
-  val DEV_MODE: Boolean = jvm("dev.mode")
+  val devMode: Boolean = jvm("dev.mode")
     .flatMap(_.toBooleanOption)
     .getOrElse(false)
 
   /** The host the server binds to. */
-  val HOST: String = env("HOST").getOrElse("localhost")
+  val host: String = env("HOST").getOrElse("localhost")
 
   /** The port the server listens on. */
-  val PORT: Int = env("PORT").flatMap(_.toIntOption).getOrElse(8080)
+  val port: Int = env("PORT").flatMap(_.toIntOption).getOrElse(8080)
 
   /**
     * Locates a classpath resource as a path, opening the file system of the JAR

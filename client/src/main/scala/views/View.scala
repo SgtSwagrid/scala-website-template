@@ -10,7 +10,7 @@ import scala.scalajs.js.annotation.JSExport
   * Base class for all views, using [Laminar](https://laminar.dev/Laminar). Each
   * view corresponds to a distinct page (i.e. at a unique URL) of the website.
   *
-  * Every view must be explicitly exported with [[JSExportTopLevel]] so that it
+  * Every view must be explicitly exported with `@JSExportTopLevel` so that it
   * appears in `main.js` and can be served to the user. For example:
   * ```scala
   * import scala.scalajs.js.annotation.JSExportTopLevel
@@ -47,8 +47,8 @@ abstract class View:
   protected def content: ReactiveElement.Base
 
   /**
-    * An instruction to render this view inside the root [[div]] of the given
-    * [[name]]. This method is side-effecting, and should only be called once
+    * An instruction to render this view inside the root `div` of the given
+    * `rootName`. This method is side-effecting, and should only be called once
     * per page during initialisation.
     *
     * @param rootName

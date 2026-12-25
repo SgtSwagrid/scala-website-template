@@ -9,15 +9,16 @@ import com.alecdorrington.server.html.Template
 import sttp.tapir.*
 
 /**
-  * The implementation of the API endpoints specified in [[CoreApi]]. These are
-  * general endpoints which are used across the entire application.
+  * The implementation of the API endpoints specified in
+  * [[com.alecdorrington.server.api.CoreApi CoreApi]]. These are general
+  * endpoints which are used across the entire application.
   */
 object CoreService extends Service("core"):
 
   private val assetService = new AssetService[IO](
     "assets",
-    Env.ASSETS_DIR,
-    if Env.DEV_MODE then 0 else 3600,
+    Env.assetsDir,
+    if Env.devMode then 0 else 3600,
   )
 
   /**
@@ -58,4 +59,4 @@ object CoreService extends Service("core"):
       )
 
   lazy val api: List[Endpoint] = List(assets, health, index) ++
-    Option.when(Env.DEV_MODE)(hotReload)
+    Option.when(Env.devMode)(hotReload)
