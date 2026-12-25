@@ -72,27 +72,20 @@ object Subprojects:
         ),
       ),
 
-      // Enable hot reload:
+      // Enable hot reload. `~` watches the sources read by the tasks `reStart`
+      // depends on, but does not follow its classpath to another subproject's,
+      // so the common subproject's compilation is named too:
       reStart :=
         reStart
           .dependsOn(
             copyFastJsTaskKey,
             copyAssetsTaskKey,
             copySourcesTaskKey,
-          )
-          .evaluated,
-      reStart / javaOptions ++= Seq(setProperty("dev.mode", true)),
-
-      // Watch for source changes in the common subproject too: `~` watches the
-      // sources read by the tasks `reStart` depends on, but does not follow its
-      // classpath to another subproject's:
-      reStart :=
-        reStart
-          .dependsOn(
             commonJvm / Compile / compile,
             commonJs / Compile / compile,
           )
           .evaluated,
+      reStart / javaOptions ++= Seq(setProperty("dev.mode", true)),
     )
 
   /** The client subproject, responsible for rendering and user input. */
