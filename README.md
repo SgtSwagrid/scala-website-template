@@ -184,10 +184,10 @@ Dependencies are defined in [Dependencies.scala](./project/Dependencies.scala).
 - **[Prometheus](https://prometheus.io/)** - for metrics and performance monitoring (integrated with Tapir, served at `/metrics`).
 - **[asset-loader](https://github.com/SgtSwagrid/asset-loader)** - for serving static assets.
 - **[Scala.js](https://www.scala-js.org/)** - the official Scala-to-JS transpiler.
-- **[Laminar 17](https://laminar.dev/)** - a library for building reactive web-based user interfaces (and extended by [laminext](https://github.com/tulz-app/laminext)).
+- **[Laminar 17](https://laminar.dev/)** - a library for building reactive web-based user interfaces.
 - **[Airstream](https://github.com/raquo/airstream)** - a [functional reactive programming](https://en.wikipedia.org/wiki/Functional_reactive_programming) library (required by Laminar).
 - **[Circe](https://circe.io/circe/)** - automatic serialisation/deserialisation to/from [JSON](https://www.json.org/json-en.html) (for client-server communication).
-- **[Cats](https://typelevel.org/cats/)** - provides abstractions for functional programming (alongside [Cats Effect 3](https://typelevel.org/cats-effect/) and others).
+- **[Cats](https://typelevel.org/cats/)** - provides abstractions for functional programming (alongside [Cats Effect 3](https://typelevel.org/cats-effect/)).
 
 ## 👁️ See also
 
