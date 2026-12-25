@@ -1,22 +1,8 @@
-# Force git to always use Unix-style line endings ('\n').
-* text eol=lf
+# Force git to use Unix-style line endings ('\n') in every file it detects as text.
+* text=auto eol=lf
 
 # Except for '.bat' files.
 *.bat text eol=crlf
-
-# Ensure source files are recognised as text.
-*.scala text
-*.sbt text
-*.md text
-*.txt text
-*.html text
-*.css text
-*.js text
-*.json text
-*.xml text
-*.yml text
-*.properties text
-*.sh text
 
 # Ensure binary files are recognised as binaries.
 *.jpg binary
