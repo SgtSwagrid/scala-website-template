@@ -70,7 +70,7 @@ In particular, and contra [LICENSE.md](LICENSE.md), you may remove the license t
 
 ## 🤝 Contributing
 
-[CONTRIBUTING.md](CONTRIBUTING.md) is also part of the template, and does not _necessarily_ apply to contributions to the template itself.
+[CONTRIBUTING.md](.github/CONTRIBUTING.md) is also part of the template, and does not _necessarily_ apply to contributions to the template itself.
 The most important thing to know is that many of the configuration files are automatically synced from [Scala Website Config](https://github.com/SgtSwagrid/scala-website-config) (and, through it, from [Scala Config](https://github.com/SgtSwagrid/scala-config)), and should be updated there rather than here.
 
 ## 👁️ See also
@@ -102,10 +102,11 @@ In order to locally run or work on this project, you'll need to have the followi
 - **[sbt](https://www.scala-sbt.org/)** - the preeminent build tool of the Scala ecosystem (configured in [build.sbt](./build.sbt)). Any recent installation will do, as it fetches the version that [build.properties](./project/build.properties) names.
 - **[JDK 21](https://www.oracle.com/java/technologies/downloads/)** - a runtime environment for the JVM. This is the version CI builds and tests with, and so the one recommended.
 - **[Git](https://git-scm.com/)** - for version control.
-- **[Node.js](https://nodejs.org/)** - runs the tests of the *client*, which are compiled to JavaScript (only needed for `sbt test`).
 
 *Installing Scala separately isn't strictly required, as the correct version (currently [3.10.1](https://www.scala-lang.org/download/3.10.1.html)) will be fetched by sbt in the build process.
 However, it may still be helpful for testing.
+
+[Node.js](https://nodejs.org/), which runs the tests of the *client* as they are compiled to JavaScript, needn't be installed either: sbt downloads its own when they are first run.
 
 ## ⬇️ Installation
 
