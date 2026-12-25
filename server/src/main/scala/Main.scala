@@ -20,7 +20,7 @@ object Main extends ResourceApp.Forever:
       .io()
       .flatMap: server =>
         val service = server
-          .host(Env.HOST)
-          .port(Env.PORT)
+          .host(Env.host)
+          .port(Env.port)
           .addEndpoints(CoreService.all)
         Resource.make(service.start())(_.stop()).as(())

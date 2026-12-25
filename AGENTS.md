@@ -32,7 +32,7 @@ packs what CI packaged (`deploy/package.sh`) into the `Dockerfile`'s image, push
 server named by the `HOSTNAME` variable; it deploys nothing while `HOSTNAME` is unset, and pull
 requests touching packaging only build and try the image. Its other settings are the `DEPLOY_USER`,
 `DOMAIN`, `KNOWN_HOSTS` and `MEM_LIMIT` variables and the `DEPLOY_SSH_KEY` secret. The fat JAR
-contains its assets, which the server reads from `/assets` on the classpath (`Env.ASSETS_DIR`), in
+contains its assets, which the server reads from `/assets` on the classpath (`Env.assetsDir`), in
 development too, so `app.jar` runs with nothing beside it. They are there only once the copy tasks
 of `project/Assets.scala` have run, as `sbt dev`, `prod` and `assemble` do before the server is
 packed, and `sbt test` does not. The shared `Dockerfile` and `deploy/package.sh` still copy the

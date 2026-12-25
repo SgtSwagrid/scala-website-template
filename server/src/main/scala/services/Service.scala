@@ -35,11 +35,11 @@ trait Service(serviceName: String):
     *   Only available in development mode.
     */
   final lazy val docs: List[Endpoint] =
-    if Env.DEV_MODE then
+    if Env.devMode then
       SwaggerInterpreter().fromServerEndpoints(
         api,
-        s"${ Env.NAME }-$serviceName",
-        Env.VERSION,
+        s"${ Env.name }-$serviceName",
+        Env.version,
       )
     else List.empty
 
@@ -53,4 +53,4 @@ trait Service(serviceName: String):
 
   /** A combination of the endpoints from [[api]], [[docs]], and [[metrics]]. */
   final lazy val all: List[Endpoint] = api ++
-    (if Env.DEV_MODE then docs else List.empty) :+ metrics
+    (if Env.devMode then docs else List.empty) :+ metrics
