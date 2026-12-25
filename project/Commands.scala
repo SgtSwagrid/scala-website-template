@@ -25,9 +25,9 @@ object Commands extends AutoPlugin:
     },
 
     // sbt lint : Reformat all code according to project standards.
-    commands += Command.command("lint")(state => "scalafmtAll" :: state),
+    commands += Command.command("lint")(state => "scalafmtRepo" :: state),
 
     // sbt lint-check : Check that all code is formatted according to project standards.
     commands +=
-      Command.command("lint-check")(state => "scalafmtCheckAll" :: state),
+      Command.command("lint-check")(state => "scalafmtCheckRepo" :: state),
   )
