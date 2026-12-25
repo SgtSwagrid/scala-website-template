@@ -59,7 +59,10 @@ object Subprojects:
 
       Compile / run := (Compile / run).dependsOn(copyAssetsTaskKey).evaluated,
 
-      javaOptions ++= Seq(
+      // Options for the JVM that `run` and `reStart` fork for the server:
+      Compile / run / javaOptions ++= Seq(
+        // Let Netty load its native library without a warning (JDK 24+):
+        "--enable-native-access=ALL-UNNAMED",
         setProperty("app.name", (ThisBuild / name).value),
         setProperty(
           "app.version",
@@ -80,6 +83,7 @@ object Subprojects:
             commonJs / Compile / compile,
           )
           .evaluated,
+      reStart / javaOptions ++= (Compile / run / javaOptions).value,
       reStart / javaOptions ++= Seq(setProperty("dev.mode", true)),
     )
 

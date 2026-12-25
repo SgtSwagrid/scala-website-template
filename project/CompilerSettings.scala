@@ -11,13 +11,6 @@ object CompilerSettings extends AutoPlugin:
   val scala3 = "3.10.1"
 
   override lazy val buildSettings = Seq(
-    javaOptions ++= Seq(
-      // Suppress illegal reflective access warnings in the Scala compiler:
-      "--enable-native-access=ALL-UNNAMED",
-      "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
-      "--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED",
-    ),
-
     scalacOptions ++= Seq(
       // Give more detailed error messages:
       "-explain",
