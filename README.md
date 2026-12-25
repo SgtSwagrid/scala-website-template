@@ -90,7 +90,6 @@ The most important thing to know is that many of the configuration files are aut
   <!-- Update the following URLS to show live build status in your README. -->
   <span>
     <a href="https://github.com/SgtSwagrid/scala-website-template/actions/workflows/build-integrity.yml"><img src="https://github.com/SgtSwagrid/scala-website-template/actions/workflows/build-integrity.yml/badge.svg" alt="Build status" /></a>
-    <a href="https://alecdorrington.com/scala-website-template"><img src="https://img.shields.io/badge/docs-latest-blue.svg" alt="Documentation" /></a>
   </span>
 
 </div>
