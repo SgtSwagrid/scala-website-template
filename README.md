@@ -70,7 +70,7 @@ In particular, and contra [LICENSE.md](LICENSE.md), you may remove the license t
 
 ## 🤝 Contributing
 
-[CONTRIBUTING.md](CONTRIBUTING.md) is also part of the template, and does not _necessarily_ apply to contributions to the template itself.
+[CONTRIBUTING.md](.github/CONTRIBUTING.md) is also part of the template, and does not _necessarily_ apply to contributions to the template itself.
 The most important thing to know is that many of the configuration files are automatically synced from [Scala Website Config](https://github.com/SgtSwagrid/scala-website-config) (and, through it, from [Scala Config](https://github.com/SgtSwagrid/scala-config)), and should be updated there rather than here.
 
 ## 👁️ See also

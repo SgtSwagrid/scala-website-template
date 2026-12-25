@@ -27,7 +27,7 @@ depend on one repository, both must name the same commit of it, or sbt refuses t
 ### Deployment
 
 See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). After CI passes on `main`, `.github/workflows/deploy.yml`
-packs what CI packaged (`deploy/package.sh`) into the `Dockerfile`'s image, pushes it to GHCR and runs
+packs what CI packaged (`deploy/package.sh`) into the image of `deploy/Dockerfile`, pushes it to GHCR and runs
 `deploy/compose.yml` (the app alone, behind the server's shared Caddy front door) over SSH on the
 server named by the `HOSTNAME` variable; it deploys nothing while `HOSTNAME` is unset, and pull
 requests touching packaging only build and try the image. Its other settings are the `DEPLOY_USER`,
@@ -35,7 +35,7 @@ requests touching packaging only build and try the image. Its other settings are
 contains its assets, which the server reads from `/assets` on the classpath (`Env.assetsDir`), in
 development too, so `app.jar` runs with nothing beside it. They are there only once the copy tasks
 of `project/Assets.scala` have run, as `sbt dev`, `prod` and `assemble` do before the server is
-packed, and `sbt test` does not. The shared `Dockerfile` and `deploy/package.sh` still copy the
+packed, and `sbt test` does not. The shared `deploy/Dockerfile` and `deploy/package.sh` still copy the
 server's `resource_managed/main/assets` beside the JAR and pass `-Dassets.dir`, neither of which
 this server reads. Serve the site from a host of its own, never a sub-path, as every URL is
 absolute. Anything the server reads from its environment is supplied through the `ENVIRONMENT`
