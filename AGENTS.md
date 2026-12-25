@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 This file provides guidance to [Claude Code](https://claude.com/product/claude-code) when working with code in this repository.
 It is not intended for human eyes.
