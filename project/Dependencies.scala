@@ -12,14 +12,10 @@ object Dependencies:
     val logback         = "1.6.10"
     val fs2             = "3.16.0"
     val scalajs         = "2.8.1"
-    val laminar         = "17.0.0"
-    val laminext        = "0.17.0"
+    val laminar         = "17.2.1"
     val circe           = "0.14.17"
     val cats            = "2.13.0"
     val catsEffect      = "3.7.1"
-    val catsMtl         = "1.7.0"
-    val catsCollections = "0.9.10"
-    val munit           = "1.0.3"
     val munitCatsEffect = "2.2.1"
 
     // My own libraries, each built from source at this commit of its repository
@@ -41,10 +37,8 @@ object Dependencies:
     */
   lazy val tapirServer = libraryDependencies ++= Seq(
     "com.softwaremill.sttp.tapir" %% "tapir-netty-server-cats"  % V.tapir,
-    "com.softwaremill.sttp.tapir" %% "tapir-sttp-client4"       % V.tapir,
     "com.softwaremill.sttp.tapir" %% "tapir-prometheus-metrics" % V.tapir,
     "com.softwaremill.sttp.tapir" %% "tapir-swagger-ui-bundle"  % V.tapir,
-    "com.softwaremill.sttp.tapir" %% "tapir-sttp-stub-server"   % V.tapir % Test,
   )
 
   /**
@@ -71,10 +65,7 @@ object Dependencies:
   )
 
   /** Library dependencies associated with FS2, for stream processing. */
-  lazy val fs2 = libraryDependencies ++= Seq(
-    "co.fs2" %% "fs2-core" % V.fs2,
-    "co.fs2" %% "fs2-io"   % V.fs2,
-  )
+  lazy val fs2 = libraryDependencies ++= Seq("co.fs2" %% "fs2-core" % V.fs2)
 
   /** Library dependencies associated with Scala.js, for JS interop. */
   lazy val scalajs = libraryDependencies ++=
@@ -82,13 +73,8 @@ object Dependencies:
 
   /** Library dependencies associated with Laminar, for client-side rendering. */
   lazy val laminar = libraryDependencies ++= Seq(
-    "com.raquo"   %% "laminar"         % V.laminar,
-    "com.raquo"   %% "airstream"       % V.laminar,
-    "io.laminext" %% "core"            % V.laminext,
-    "io.laminext" %% "fetch"           % V.laminext,
-    "io.laminext" %% "fetch-circe"     % V.laminext,
-    "io.laminext" %% "websocket"       % V.laminext,
-    "io.laminext" %% "websocket-circe" % V.laminext,
+    "com.raquo" %% "laminar"   % V.laminar,
+    "com.raquo" %% "airstream" % V.laminar,
   )
 
   /** Library dependencies associated with Circe, for JSON parsing. */
@@ -100,12 +86,9 @@ object Dependencies:
 
   /** Library dependencies associated with cats, for FP abstractions. */
   lazy val cats = libraryDependencies ++= Seq(
-    "org.typelevel" %% "cats-kernel"           % V.cats,
-    "org.typelevel" %% "cats-core"             % V.cats,
-    "org.typelevel" %% "algebra"               % V.cats,
-    "org.typelevel" %% "cats-effect"           % V.catsEffect,
-    "org.typelevel" %% "cats-mtl"              % V.catsMtl,
-    "org.typelevel" %% "cats-collections-core" % V.catsCollections,
+    "org.typelevel" %% "cats-kernel" % V.cats,
+    "org.typelevel" %% "cats-core"   % V.cats,
+    "org.typelevel" %% "cats-effect" % V.catsEffect,
   )
 
   /** Library dependencies for testing with MUnit and Cats Effect. */
