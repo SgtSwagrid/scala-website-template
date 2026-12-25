@@ -58,5 +58,5 @@ abstract class View:
   @JSExport("show")
   final def show(rootName: String = "root"): Unit =
 
-    val root = document.getElementById("root")
+    val root = document.getElementById(rootName)
     render(root, content)
