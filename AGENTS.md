@@ -54,6 +54,8 @@ secret, never baked into the image.
 - Repeatedly retry upon failure until the build succeeds. If you are unsure how to fix an issue, ask for help or refer to existing code for examples.
 - Before trying to fix an error, make sure you first understand it fully.
 - You should never report that a feature is complete without testing it first.
+- The tests of the client, and of whatever else is compiled to JavaScript, run in a Node.js that sbt downloads from nodejs.org the first time they are run (`project/ManagedNode.scala`, synced from Scala Config), and keeps beside its own cache.
+  The `node` on the `PATH` is never used, so none need be installed, but that first run needs the network.
 
 ### Code Style
 
