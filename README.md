@@ -44,7 +44,7 @@ All files herein will be copied as-is.
 - In [build.sbt](./build.sbt), set the `name`, `organization`, and `version` fields, rename the root project (`` `scala-website-template` ``) to match `name`, and replace `"Scala Website Template"` with your website's title.
 - In [Subprojects.scala](./project/Subprojects.scala), set `projectRoot` to your base package. It also names the server's main class, so if you change it, rename the `package` of every source file to match.
 - In [CoreService.scala](./server/src/main/scala/services/CoreService.scala), set the index page's `pageTitle`, which the browser shows in its tab.
-- In [CLAUDE.md](./CLAUDE.md), complete the project overview ("This is a Scala website that provides ...").
+- In [AGENTS.md](./AGENTS.md), complete the project overview ("This is a Scala website that provides ...").
 - In this README, delete everything above the line below, and fill in the title, description, badge URLs and clone commands of what remains.
 
 ### 3. Add repository secrets
