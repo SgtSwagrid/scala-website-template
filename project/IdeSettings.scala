@@ -32,7 +32,6 @@ object IdeSettings extends AutoPlugin:
         // IDEs
         file(".idea"),
         file(".vscode"),
-        file(".devcontainer"),
         file(".editorconfig"),
         file(".scalafmt.conf"),
 
