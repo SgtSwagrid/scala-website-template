@@ -19,7 +19,6 @@ object Subprojects:
   lazy val server: Project = project
     .in(file("server"))
     .dependsOn(
-      client,
       commonJvm,
       Dependencies.assetLoader,
       Dependencies.assetLoaderTapir,
@@ -65,10 +64,6 @@ object Subprojects:
         setProperty(
           "app.version",
           (ThisBuild / version).value,
-        ),
-        setProperty(
-          "assets.dir",
-          (Compile / resourceManaged).value / "assets",
         ),
       ),
 

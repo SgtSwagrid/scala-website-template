@@ -43,6 +43,7 @@ It is built on [Cats Effect](https://typelevel.org/cats-effect/), [Tapir](https:
 | JVM property | `dev.mode` | Enables hot reload and Swagger UI. | `false` |
 | JVM property | `app.name` | Application name (used in Swagger). | — |
 | JVM property | `app.version` | Application version (used in Swagger). | — |
-| JVM property | `assets.dir` | Directory from which static assets are served. | — |
 
 JVM properties are set automatically by sbt when running via `sbt dev` or `sbt prod`.
+
+Static assets are read from `/assets` on the classpath, where the build puts the compiled client and its resources, so the packaged `app.jar` serves them with nothing beside it.
