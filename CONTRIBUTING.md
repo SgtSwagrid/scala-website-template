@@ -7,7 +7,7 @@ This document lays out the basic principles which govern contributions to this p
 1. Clone the repository: `git clone https://github.com/SgtSwagrid/<repository-name>.git`.
 2. Create a feature branch: `git switch -c feature_<description>`.
 3. Make your changes (use of [IntelliJ IDEA](https://www.jetbrains.com/idea/) is recommended but not required).
-4. Reformat the code according to our style rules: `sbt scalafmtAll`.
+4. Reformat the code according to our style rules: `sbt scalafmtRepo`.
 5. Commit (`git add -A` then `git commit -m "<description>"`).
 6. Push your changes, either to this repository directly if you have write access, or to a forked version of it if you don't.
 7. Create a pull request to `main`, with the title given as `[<scope>] <Description>` (e.g. `[rendering] Solved inverted colours.`).
@@ -18,7 +18,7 @@ This document lays out the basic principles which govern contributions to this p
 Please see the [Code Style Guidelines](docs/STYLE_GUIDE.md) for details on our design principles and code style.
 In brief:
 - We adhere to the principles of [functional programming](https://en.wikipedia.org/wiki/Functional_programming).
-- [Scalafmt](https://scalameta.org/scalafmt/) will automatically reformat your code for you with `sbt scalafmtAll`.
+- [Scalafmt](https://scalameta.org/scalafmt/) will automatically reformat your code for you with `sbt scalafmtRepo`.
 
 ## 🌳 Branching Strategy
 
