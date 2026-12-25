@@ -12,11 +12,10 @@ object Dependencies:
     val logback         = "1.6.10"
     val fs2             = "3.16.0"
     val scalajs         = "2.8.1"
-    val laminar         = "17.0.0"
+    val laminar         = "17.2.1"
     val circe           = "0.14.17"
     val cats            = "2.13.0"
     val catsEffect      = "3.7.1"
-    val munit           = "1.0.3"
     val munitCatsEffect = "2.2.1"
 
     // My own libraries, each built from source at this commit of its repository
