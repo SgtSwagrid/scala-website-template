@@ -21,7 +21,7 @@ It is built on [Cats Effect](https://typelevel.org/cats-effect/), [Tapir](https:
 
 1. Declare the endpoint spec in `api/` using [Tapir's endpoint DSL](https://tapir.softwaremill.com/en/latest/endpoint/basics.html).
 2. Implement it in `services/` by extending [`Service`](src/main/scala/services/Service.scala) and overriding `api`.
-3. Register the service in [`Main.scala`](src/main/scala/Main.scala) by passing its endpoints to `addEndpoints`.
+3. Register the service in [`Main.scala`](src/main/scala/Main.scala) by adding it to `services`.
 
 ## Endpoints
 
@@ -32,7 +32,7 @@ It is built on [Cats Effect](https://typelevel.org/cats-effect/), [Tapir](https:
 | `GET` | `/health` | Health check; returns `200 OK`. |
 | `GET` | `/hot-reload` | WebSocket for dev hot reload (dev mode only). |
 | `GET` | `/docs` | Swagger UI for exploring the API (dev mode only). |
-| `GET` | `/metrics` | Prometheus metrics endpoint. |
+| `GET` | `/metrics` | Prometheus metrics of the requests served (dev mode only). |
 
 ## Configuration
 
@@ -40,7 +40,7 @@ It is built on [Cats Effect](https://typelevel.org/cats-effect/), [Tapir](https:
 |--------|-----|-------------|---------|
 | Env var | `HOST` | Address the server binds to. | `localhost` |
 | Env var | `PORT` | Port the server listens on. | `8080` |
-| JVM property | `dev.mode` | Enables hot reload and Swagger UI. | `false` |
+| JVM property | `dev.mode` | Enables hot reload, Swagger UI and metrics. | `false` |
 | JVM property | `app.name` | Application name (used in Swagger). | — |
 | JVM property | `app.version` | Application version (used in Swagger). | — |
 

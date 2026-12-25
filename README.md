@@ -179,7 +179,7 @@ Dependencies are defined in [Dependencies.scala](./project/Dependencies.scala).
 - **[Tapir 1.14](https://tapir.softwaremill.com/en/latest/)** - a layer to define and implement HTTP APIs.
 - **[Netty](https://netty.io/)** - an asynchronous web server for the JVM (integrated with Tapir, among other [options](https://tapir.softwaremill.com/en/latest/server/overview.html)).
 - **[Swagger](https://swagger.io/)** - a UI for exploring and testing server endpoints (integrated with Tapir, at [localhost:8080/docs](http://localhost:8080/docs) during development).
-- **[Prometheus](https://prometheus.io/)** - for metrics and performance monitoring (integrated with Tapir, served at `/metrics`).
+- **[Prometheus](https://prometheus.io/)** - for metrics and performance monitoring (integrated with Tapir, at [localhost:8080/metrics](http://localhost:8080/metrics) during development).
 - **[asset-loader](https://github.com/SgtSwagrid/asset-loader)** - for serving static assets.
 - **[Scala.js](https://www.scala-js.org/)** - the official Scala-to-JS transpiler.
 - **[Laminar 17](https://laminar.dev/)** - a library for building reactive web-based user interfaces.
