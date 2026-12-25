@@ -8,7 +8,7 @@ While this document is for humans too, some of the excessive specificity is for 
 
 The guidelines here are supplemented by [Scalafmt](https://scalameta.org/scalafmt/),
 which provides automatic reformatting based on the style configuration in [.scalafmt.conf](../.scalafmt.conf).
-You can reformat your local changes using `sbt scalafmtAll`, or by enabling "reformat on save" in your IDE (recommended).
+You can reformat your local changes using `sbt scalafmtRepo`, or by enabling "reformat on save" in your IDE (recommended).
 You should ensure that your code is correctly formatted with Scalafmt before submitting it,
 or else the CI pipeline won't allow it to be merged.
 
