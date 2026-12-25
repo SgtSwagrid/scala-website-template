@@ -22,4 +22,6 @@ EXPOSE 8080
 # every restart starts afresh.
 VOLUME /app/data
 
-ENTRYPOINT ["java", "-Dassets.dir=/app/assets", "-jar", "app.jar"]
+# Let the server's networking library load its native code, which newer versions
+# of Java warn about otherwise.
+ENTRYPOINT ["java", "--enable-native-access=ALL-UNNAMED", "-Dassets.dir=/app/assets", "-jar", "app.jar"]
