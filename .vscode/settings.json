@@ -1,21 +1,21 @@
 {
-  "editor": {
-    "formatOnSave": true,
-    "tabSize": 2,
-    "indentSize": 2,
-    "insertSpaces": true,
-    "detectIndentation": false,
-    "stickyScroll": {
-      "enabled": false
-    }
-  },
-  "files": {
-    "eol": "\n",
-    "insertFinalNewline": true
-  },
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.rulers": [80],
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
   "files.watcherExclude": {
     "**/target": true,
     "**/.bloop": true,
-    "**/.metals": true
+    "**/.metals": true,
+    "**/.bsp": true,
+    "**/.jvm": true,
+    "**/.js": true
   },
+  "[scala]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "scalameta.metals"
+  }
 }
