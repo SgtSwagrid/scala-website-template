@@ -153,12 +153,6 @@ The following environment variables can be set to configure your local instance:
 - `HOST` - the [address](https://en.wikipedia.org/wiki/Hostname) on which the development server listens for requests (default: `localhost`).
 - `PORT` - the [port](https://en.wikipedia.org/wiki/Port_(computer_networking)) on which the development server listens for requests (default: `8080`).
 
-## 🔑 Repository secrets
-
-The workflows read the following GitHub [repository secret](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets), which is not needed to run or work on the project locally:
-
-- `GH_TOKEN` - a [personal access token (PAT)](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) from GitHub, which CI and the Import Rulesets and Export Rulesets workflows use. Click [here](https://github.com/settings/personal-access-tokens) to create a new PAT (only allow access to this repository, with read and write access to Contents, Pull requests, Administration, and Workflows).
-
 ## 🛠️ Recommended tooling
 
 While it isn't mandatory, use of the following tooling is advised:
