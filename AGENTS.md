@@ -35,11 +35,9 @@ requests touching packaging only build and try the image. Its other settings are
 contains its assets, which the server reads from `/assets` on the classpath (`Env.assetsDir`), in
 development too, so `app.jar` runs with nothing beside it. They are there only once the copy tasks
 of `project/Assets.scala` have run, as `sbt dev`, `prod` and `assemble` do before the server is
-packed, and `sbt test` does not. The shared `deploy/Dockerfile` and `deploy/package.sh` still copy the
-server's `resource_managed/main/assets` beside the JAR and pass `-Dassets.dir`, neither of which
-this server reads. Serve the site from a host of its own, never a sub-path, as every URL is
-absolute. Anything the server reads from its environment is supplied through the `ENVIRONMENT`
-secret, never baked into the image.
+packed, and `sbt test` does not. Serve the site from a host of its own, never a sub-path, as every
+URL is absolute. Anything the server reads from its environment is supplied through the
+`ENVIRONMENT` secret, never baked into the image.
 
 ## Instructions
 
