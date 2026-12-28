@@ -56,8 +56,7 @@ object Subprojects:
       },
       copyAssetsTaskKey  := Def.uncached(copyAssetsTask.value),
       copySourcesTaskKey := Def.uncached(copySourcesTask.value),
-
-      Compile / run := (Compile / run).dependsOn(copyAssetsTaskKey).evaluated,
+      Compile / resourceGenerators += copyAllTask.taskValue,
 
       // Options for the JVM that `run` and `reStart` fork for the server:
       Compile / run / javaOptions ++= Seq(
