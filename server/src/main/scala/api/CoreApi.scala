@@ -2,31 +2,15 @@ package com.alecdorrington.server
 package api
 
 import cats.effect.IO
-import com.alecdorrington.assetloader.Asset
-import com.alecdorrington.assetloader.tapir.AssetService
-import com.alecdorrington.server.config.Env
-import scala.NamedTuple.DropNames
+import com.alecdorrington.assetloader.tapir.AssetApi
 import sttp.capabilities.fs2.Fs2Streams
-import sttp.model.StatusCode
 import sttp.tapir.*
 
 /** These are general endpoints which are used across the entire application. */
 object CoreApi:
 
-  private val assetService = new AssetService[IO](
-    "assets",
-    Env.assetsDir,
-    if Env.devMode then 0 else 3600,
-  )
-
   /** An endpoint that serves static files from the client's resources. */
-  val assets
-    : PublicEndpoint[
-      (List[String], Option[String]),
-      StatusCode,
-      DropNames[Asset],
-      Any,
-    ] = assetService.publicEndpoint
+  val assets = AssetApi("assets").publicEndpoint
 
   /**
     * An endpoint that establishes a websocket connection so that the client is
