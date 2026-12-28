@@ -35,12 +35,9 @@ requests touching packaging only build and try the image. Its other settings are
 contains its assets, which the server reads from `/assets` on the classpath (`Env.assetsDir`), in
 development too, so `app.jar` runs with nothing beside it. They are resources of the server
 (`Assets.copyAllTask`), so they are there however it is run, its tests included: with the client
-optimised for `sbt prod` and `assemble`, and otherwise unoptimised, beside its sources.
-The shared `deploy/Dockerfile` and `deploy/package.sh` still copy the
-server's `resource_managed/main/assets` beside the JAR and pass `-Dassets.dir`, neither of which
-this server reads. Serve the site from a host of its own, never a sub-path, as every URL is
-absolute. Anything the server reads from its environment is supplied through the `ENVIRONMENT`
-secret, never baked into the image.
+optimised for `sbt prod` and `assemble`, and otherwise unoptimised, beside its sources. Serve the
+site from a host of its own, never a sub-path, as every URL is absolute. Anything the server reads
+from its environment is supplied through the `ENVIRONMENT` secret, never baked into the image.
 
 ## Instructions
 
