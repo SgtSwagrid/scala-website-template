@@ -18,33 +18,26 @@ object IdeSettings extends AutoPlugin:
     ideExcludedDirectories := {
 
       // Excluded in any subdirectory:
-      val recursive = Seq("target", ".js", ".jvm").flatMap: name =>
-        (baseDirectory.value ** name).get()
+      val recursive = (baseDirectory.value ** "target").get()
 
       // Excluded at the root level only:
       val rootOnly = Seq(
-        // Build tools
+        // Tools
         file(".metals"),
         file(".bsp"),
         file(".bloop"),
-        file("project/project"),
+        file(".playwright-mcp"),
+        file(".claude/worktrees"),
 
         // IDEs
         file(".idea"),
         file(".vscode"),
         file(".editorconfig"),
-        file(".scalafmt.conf"),
 
         // Git
         file(".gitignore"),
         file(".gitattributes"),
-        file(".github"),
         file("LICENSE.md"),
-
-        // Agents
-        file("AGENTS.md"),
-        file(".claude"),
-        file(".playwright-mcp"),
       )
 
       recursive ++ rootOnly

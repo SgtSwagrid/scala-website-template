@@ -24,7 +24,7 @@ object Commands extends AutoPlugin:
       state
     },
 
-    // sbt assemble : Build a self-contained fat JAR at app.jar.
+    // sbt assemble : Build a self-contained fat JAR at target/app.jar.
     commands += Command.command("assemble") { state =>
       val full = optimised(state)
       Project.extract(full).runTask(Subprojects.server / assembly, full)

@@ -7,12 +7,7 @@
   "files.insertFinalNewline": true,
   "files.trimTrailingWhitespace": true,
   "files.watcherExclude": {
-    "**/target": true,
-    "**/.bloop": true,
-    "**/.metals": true,
-    "**/.bsp": true,
-    "**/.jvm": true,
-    "**/.js": true
+    "**/target/**": true
   },
   "[scala]": {
     "editor.formatOnSave": true,

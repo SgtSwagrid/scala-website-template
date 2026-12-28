@@ -40,7 +40,7 @@ object Subprojects:
       Dependencies.munitCatsEffect,
 
       // Fat JAR assembly settings (used by `sbt assemble`):
-      assembly / assemblyOutputPath    := Def.uncached(file("app.jar")),
+      assembly / assemblyOutputPath    := Def.uncached(file("target/app.jar")),
       assembly / assemblyMergeStrategy := {
         case PathList("META-INF", "services", _*) => MergeStrategy.concat
         case PathList("META-INF", _*)             => MergeStrategy.discard

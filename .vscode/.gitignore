@@ -1,0 +1,6 @@
+# Ignore everything VS Code keeps in this directory,
+# except for what is shared: workspace settings and extensions.
+/*
+!/.gitignore
+!/settings.json
+!/extensions.json
