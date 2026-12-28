@@ -1,7 +1,7 @@
 package com.alecdorrington.server
 package services
 
-import cats.effect.IO
+import com.alecdorrington.assetloader.AssetLoader
 import com.alecdorrington.assetloader.tapir.AssetService
 import com.alecdorrington.server.api.CoreApi
 import com.alecdorrington.server.config.Env
@@ -15,17 +15,18 @@ import sttp.tapir.*
   */
 object CoreService extends Service("core"):
 
-  private val assetService = new AssetService[IO](
-    "assets",
-    Env.assetsDir,
-    if Env.devMode then 0 else 3600,
-  )
-
   /**
     * An endpoint that serves static files from the client's "resources"
     * directory. Returns `304 Not Modified` if the client's cached ETag matches.
     */
-  lazy val assets: Endpoint = assetService.serverEndpoint
+  lazy val assets: Endpoint = CoreApi
+    .assets
+    .serverLogicPure:
+      AssetService.serverLogic:
+        AssetLoader(
+          Env.assetsDir,
+          if Env.devMode then 0 else 3600,
+        )
 
   /**
     * An endpoint that establishes a websocket connection so that the client is
