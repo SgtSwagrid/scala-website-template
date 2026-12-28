@@ -23,7 +23,7 @@ object Dependencies:
 
     // My own libraries, each built from source at this commit of its repository
     // (see `Sources`).
-    val assetLoader = "44ed234588e6ed1639794dfdc6ac78f2929fdf49"
+    val assetLoader = "2651e8d87d947014e72c73febcde22686349fe81"
 
   /**
     * Core Tapir dependencies for defining API endpoints. Cross-compiled for

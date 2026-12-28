@@ -6,6 +6,7 @@ import cats.syntax.all.*
 import com.alecdorrington.server.config.Env
 import com.alecdorrington.server.services.{CoreService, Service}
 import sttp.tapir.server.metrics.prometheus.PrometheusMetrics
+import sttp.tapir.server.netty.NettySocketConfig
 import sttp.tapir.server.netty.cats.{NettyCatsServer, NettyCatsServerOptions}
 import sttp.tapir.swagger.bundle.SwaggerInterpreter
 
@@ -40,6 +41,11 @@ object Main extends ResourceApp.Forever:
         val server = NettyCatsServer(options)
           .host(Env.host)
           .port(Env.port)
+          // A restarted server may bind its port while connections to the one
+          // before it are still closing, as they are after a hot reload:
+          .modifyConfig(_.socketConfig(
+            NettySocketConfig.default.withReuseAddress,
+          ))
           .addEndpoints(endpoints)
         Resource.make(server.start())(_.stop()).as(())
 

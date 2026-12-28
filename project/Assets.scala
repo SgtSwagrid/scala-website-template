@@ -92,6 +92,20 @@ object Assets:
   }
 
   /**
+    * Task for copying everything the server serves into its build, as its
+    * resources, so that it finds them on its classpath however it is run. The
+    * compiled client is optimised only where the client's `scalaJSStage` says
+    * so, and otherwise comes with the sources its source map names.
+    */
+  val copyAllTask: Def.Initialize[Task[Seq[File]]] = Def.settingDyn {
+    val script = (Subprojects.client / scalaJSStage).value match
+      case FullOptStage => copyFullJsTaskKey.toTask
+      case FastOptStage =>
+        Def.task(copyFastJsTaskKey.value ++ copySourcesTaskKey.value)
+    Def.task((script.value ++ copyAssetsTaskKey.value).toSeq)
+  }
+
+  /**
     * Copy files from one directory to another, only copying files that have
     * changed.
     *
@@ -114,8 +128,8 @@ object Assets:
     // The collection of files to copy.
     val files = (from ** "*").get().filter(_.isFile).toSet
 
-    // Only copy files that haven't changed.
-    FileFunction.cached(cache, FilesInfo.hash) { files =>
+    // Copy only once a file has changed, or its copy has been replaced.
+    FileFunction.cached(cache, FilesInfo.hash, FilesInfo.hash) { files =>
 
       val (pairs, copies) = files
         .map { file =>
