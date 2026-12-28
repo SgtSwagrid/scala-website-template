@@ -18,7 +18,7 @@ object Commands extends AutoPlugin:
       "server/copyFullJsTaskKey" :: "server/Compile/run" :: state
     },
 
-    // sbt assemble : Build a self-contained fat JAR at app.jar.
+    // sbt assemble : Build a self-contained fat JAR at target/app.jar.
     commands += Command.command("assemble") { state =>
       "server/copyFullJsTaskKey" :: "server/copyAssetsTaskKey" ::
         "server/assembly" :: state
