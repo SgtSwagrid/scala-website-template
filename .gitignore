@@ -1,19 +1,10 @@
 # Binaries
 *.class
 target/
-.jvm/
-.js/
-META-INF/
 
 # Logs
 *.log
 hs_err_pid*
-
-# Local data written by a running server (e.g. an embedded database)
-data/
-
-# Packaged server (sbt assemble)
-/app.jar
 
 # Build tools
 node_modules/
@@ -21,11 +12,6 @@ node_modules/
 .bloop/
 .metals/
 metals.sbt
-
-# VSCode (share workspace settings and extensions)
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
 
 # Agents
 .claude/settings.local.json

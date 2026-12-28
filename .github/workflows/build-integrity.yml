@@ -147,7 +147,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: package
-          path: dist
+          path: target
           run-id: ${{ steps.tested.outputs.run }}
           github-token: ${{ github.token }}
 
@@ -156,7 +156,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: package
-          path: dist
+          path: target/app.jar
           retention-days: 1
 
       # Only once started, as `sbt --client` would otherwise start a server.
