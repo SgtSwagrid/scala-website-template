@@ -6,6 +6,7 @@ import sbt.{*, given}
 import sbt.Keys.*
 import sbtassembly.AssemblyPlugin.autoImport.*
 import scala.language.implicitConversions
+import spray.revolver.Actions
 import spray.revolver.RevolverCorePlugin.autoImport.*
 import spray.revolver.RevolverPlugin.autoImport.*
 
@@ -56,8 +57,7 @@ object Subprojects:
       },
       copyAssetsTaskKey  := Def.uncached(copyAssetsTask.value),
       copySourcesTaskKey := Def.uncached(copySourcesTask.value),
-
-      Compile / run := (Compile / run).dependsOn(copyAssetsTaskKey).evaluated,
+      Compile / resourceGenerators += copyAllTask.taskValue,
 
       // Options for the JVM that `run` and `reStart` fork for the server:
       Compile / run / javaOptions ++= Seq(
@@ -95,6 +95,12 @@ object Subprojects:
           .evaluated,
       reStart / javaOptions ++= (Compile / run / javaOptions).value,
       reStart / javaOptions ++= Seq(setProperty("dev.mode", true)),
+
+      // sbt-revolver declares `reStop` in a way that sbt 2 caches, and a cached
+      // `reStop` succeeds without stopping the server, so it is declared anew:
+      reStop := Def.uncached(
+        Actions.stopAppWithStreams(streams.value, thisProjectRef.value),
+      ),
     )
 
   /** The client subproject, responsible for rendering and user input. */

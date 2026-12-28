@@ -1,5 +1,8 @@
-import sbt.*
+import org.scalajs.sbtplugin.ScalaJSPlugin.autoImport.*
+import sbt.{*, given}
 import sbt.Keys.*
+import sbtassembly.AssemblyPlugin.autoImport.*
+import scala.language.implicitConversions
 
 /** A collection of custom SBT commands. */
 object Commands extends AutoPlugin:
@@ -15,13 +18,17 @@ object Commands extends AutoPlugin:
 
     // sbt prod : Run a production server.
     commands += Command.command("prod") { state =>
-      "server/copyFullJsTaskKey" :: "server/Compile/run" :: state
+      val full   = optimised(state)
+      val server = Subprojects.server / Compile / run
+      Project.extract(full).runInputTask(server, "", full)
+      state
     },
 
     // sbt assemble : Build a self-contained fat JAR at target/app.jar.
     commands += Command.command("assemble") { state =>
-      "server/copyFullJsTaskKey" :: "server/copyAssetsTaskKey" ::
-        "server/assembly" :: state
+      val full = optimised(state)
+      Project.extract(full).runTask(Subprojects.server / assembly, full)
+      state
     },
 
     // sbt lint : Reformat all code according to project standards.
@@ -31,3 +38,14 @@ object Commands extends AutoPlugin:
     commands +=
       Command.command("lint-check")(state => "scalafmtCheckRepo" :: state),
   )
+
+  /**
+    * The build in `state` with the client optimised, as it is for production
+    * alone: the command given it runs its tasks and leaves `state` as it was.
+    */
+  private def optimised(state: State): State = Project
+    .extract(state)
+    .appendWithoutSession(
+      Seq(Global / scalaJSStage := FullOptStage),
+      state,
+    )
